@@ -171,7 +171,7 @@
     ["referencia_1", "referencia_2", "referencia_3"].forEach(function (n) { var f = fd.get(n); if (f && !f.size) fd.delete(n); });
 
     btn.disabled = true; btn.firstElementChild.textContent = "ENVIANDO...";
-    fetch("/", { method: "POST", body: fd })
+    fetch("/api/briefing", { method: "POST", body: fd, credentials: "same-origin" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         var a = document.getElementById("download-pdf");
